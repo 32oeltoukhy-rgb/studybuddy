@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyBuddy</title>
+<style>
+:root{--ink:#24243b;--muted:#70728b;--purple:#7357e8;--pale:#f1edff;--bg:#f7f6ff;--line:#e9e6f5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial, sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{min-height:100vh;display:flex}
+aside{width:245px;background:white;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:22px}
+.brand{font-size:23px;font-weight:800;padding:5px 8px}.logo{display:inline-grid;place-items:center;background:var(--purple);color:white;width:36px;height:36px;border-radius:12px;margin-right:8px}
+.nav-label{font-size:11px;letter-spacing:1.2px;color:#999;margin:5px 10px}
+nav{display:grid;gap:7px}.nav-btn{border:0;background:transparent;text-align:left;padding:13px;border-radius:11px;color:#66677d;font-weight:700}
+.nav-btn.active,.nav-btn:hover{background:var(--pale);color:var(--purple)}
+.side-note{margin-top:auto;background:var(--pale);color:#6653b6;border-radius:14px;padding:14px;font-size:13px;line-height:1.5}
+main{width:100%;max-width:1450px;margin:auto;padding:30px clamp(16px,4vw,48px)}
+header{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
+.eyebrow{font-size:11px;font-weight:bold;letter-spacing:1.5px;color:var(--purple);margin-bottom:8px}
+h1{font-size:clamp(26px,4vw,36px);margin:0}h2{margin:0 0 10px}h3{margin:12px 0}
+.sub{color:var(--muted);line-height:1.5}.date{background:white;border:1px solid var(--line);border-radius:30px;padding:10px 14px;color:var(--muted);font-size:13px}
+.page{display:none}.page.active{display:block}
+.hero{background:linear-gradient(115deg,#7256e7,#9b75ef);color:white;padding:27px;border-radius:20px;margin-bottom:20px}
+.hero p{margin-bottom:0;color:#eeeaff;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:white;border:1px solid var(--line);border-radius:17px;padding:19px;margin-bottom:15px}
+.quick{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.quick button{background:white;border:1px solid var(--line);border-radius:14px;padding:16px 8px;font-weight:bold;color:var(--ink)}
+.quick span{display:block;font-size:24px;margin-bottom:8px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{display:grid;gap:6px;margin:12px 0}label{font-size:13px;font-weight:bold;color:#62647b}
+input,textarea,select{width:100%;border:1px solid #dfdced;border-radius:10px;padding:11px;background:white;color:var(--ink)}
+textarea{min-height:90px;resize:vertical}
+.btn{border:0;background:var(--purple);color:white;border-radius:10px;padding:11px 15px;font-weight:bold}
+.btn.secondary{background:var(--pale);color:var(--purple)}.btn.light{background:#f1f1f5;color:#555}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.toolbar input{flex:1;min-width:130px}
+.list{display:grid;gap:9px;margin-top:12px}
+.item{background:white;border:1px solid var(--line);border-radius:11px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.item small{display:block;color:var(--muted);margin-top:4px}
+.item button{border:0;background:var(--pale);color:var(--purple);border-radius:8px;padding:7px 10px}
+.empty{background:white;border:1px dashed #d8d3eb;border-radius:12px;padding:20px;text-align:center;color:var(--muted)}
+.flashcard{min-height:190px;display:grid;place-items:center;text-align:center;background:#f7f4ff;border:1px solid #e3dcff;border-radius:16px;padding:20px;cursor:pointer}
+.flashcard strong{font-size:23px}.chat{height:230px;overflow:auto;background:#faf9ff;border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;align-content:start;gap:9px}
+.bubble{background:#eeeaff;border-radius:12px;padding:10px 12px;max-width:88%;line-height:1.45}.bubble.user{justify-self:end;background:var(--purple);color:white}
+.notice{color:var(--muted);font-size:12px;margin-top:10px}footer{text-align:center;color:#999;padding:25px 0 8px;font-size:12px}
+@media(max-width:800px){.app{display:block}aside{width:100%;padding:13px;gap:10px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0}nav{display:flex;overflow:auto}.nav-btn{white-space:nowrap;padding:10px}.nav-label,.side-note{display:none}.two-col{grid-template-columns:1fr}.quick{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr 1fr}main{padding:20px 14px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="brand"><span class="logo">✦</span>StudyBuddy</div>
+  <div class="nav-label">YOUR WORKSPACE</div>
+  <nav>
+    <button class="nav-btn active" data-page="home">⌂ Dashboard</button>
+    <button class="nav-btn" data-page="tutor">🧠 AI Tutor</button>
+    <button class="nav-btn" data-page="quizzes">✍️ Quizzes</button>
+    <button class="nav-btn" data-page="flashcards">🗂️ Flashcards</button>
+    <button class="nav-btn" data-page="notes">📒 Study Notes</button>
+    <button class="nav-btn" data-page="timetable">📅 Timetable</button>
+  </nav>
+  <div class="side-note">💡 Little steps every day add up to big progress. You've got this!</div>
+</aside>
+<main>
+<header><div><div class="eyebrow">LEARN · PRACTISE · GROW</div><h1 id="pageTitle">Welcome to StudyBuddy!</h1><div class="sub" id="pageSub">Your study space, all in one place.</div></div><div class="date" id="today"></div></header>
+
+<section class="page active" id="home">
+  <div class="hero"><h2>Ready to make today count? ✨</h2><p>Choose a tool, focus on one thing at a time, and keep building your knowledge.</p></div>
+  <div class="grid">
+    <div class="card"><h2 id="quizCount">0</h2><div class="sub">Quiz attempts</div></div>
+    <div class="card"><h2 id="cardCount">0</h2><div class="sub">Flashcards made</div></div>
+    <div class="card"><h2 id="noteCount">0</h2><div class="sub">Study notes saved</div></div>
+  </div>
+  <h3>Jump back into learning</h3>
+  <div class="quick">
+    <button data-go="tutor"><span>🧠</span>AI Tutor</button><button data-go="quizzes"><span>✍️</span>Quizzes</button>
+    <button data-go="flashcards"><span>🗂️</span>Flashcards</button><button data-go="notes"><span>📒</span>Study Notes</button>
+    <button data-go="timetable"><span>📅</span>Timetable</button>
+  </div>
+</section>
+
+<section class="page" id="tutor">
+  <div class="card"><h2>🧠 Ask your study buddy</h2><p class="sub">This version has sample built-in explanations. It is not connected to a live AI service yet.</p>
+    <div class="chat" id="chatLog"><div class="bubble">Hi! Ask me about evaporation, condensation, gravity, or photosynthesis.</div></div>
+    <div class="toolbar"><input id="tutorInput" placeholder="Ask a school question..."><button class="btn" id="askBtn">Send</button></div>
+    <div class="notice">A real AI tutor needs a secure connection. Never put passwords or private API keys in this file.</div>
+  </div>
+</section>
+
+<section class="page" id="quizzes">
+<div class="two-col">
+  <div class="card">
+    <h2>📝 Create your own quiz</h2><p class="sub">Write your own questions and choose the correct answer.</p>
+    <div class="field"><label for="quizTitle">Quiz name</label><input id="quizTitle" placeholder="e.g. The Water Cycle"></div>
+    <div class="field"><label for="quizSubject">Subject</label><select id="quizSubject"><option>Science</option><option>Math</option><option>History</option><option>Geography</option><option>English</option><option>Arabic</option><option>Other</option></select></div>
+    <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+    <h3>Add a question</h3>
+    <div class="field"><label for="question">Question</label><textarea id="question" placeholder="Write your question..."></textarea></div>
+    <div class="field"><label for="a0">Answer A</label><input id="a0" placeholder="First answer"></div>
+    <div class="field"><label for="a1">Answer B</label><input id="a1" placeholder="Second answer"></div>
+    <div class="field"><label for="a2">Answer C (optional)</label><input id="a2" placeholder="Third answer"></div>
+    <div class="field"><label for="a3">Answer D (optional)</label><input id="a3" placeholder="Fourth answer"></div>
+    <div class="field"><label for="correct">Correct answer</label><select id="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div>
+    <button class="btn secondary" id="addQuestion">+ Add question</button><div class="notice" id="draftMessage"></div>
+    <div class="list" id="draftList"></div>
+    <button class="btn" id="saveQuiz" style="margin-top:14px">Save my quiz</button><div class="notice" id="saveMessage"></div>
+  </div>
+  <div class="card"><h2>🎯 My saved quizzes</h2><p class="sub">Saved in this browser on this device.</p><div class="list" id="quizList"></div>
+    <div id="quizPlayer" style="display:none;border-top:1px solid var(--line);margin-top:18px;padding-top:15px">
+      <h3 id="playTitle"></h3><div class="sub" id="progress"></div><h3 id="playQuestion"></h3><div class="list" id="choices"></div>
+      <div class="toolbar"><button class="btn" id="checkAnswer">Check answer</button><button class="btn secondary" id="nextQuestion" style="display:none">Next</button><button class="btn light" id="closeQuiz">Close</button></div><div class="notice" id="feedback"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="page" id="flashcards"><div class="two-col">
+  <div class="card"><h2>🗂️ Make a flashcard</h2><div class="field"><label for="front">Question / front</label><input id="front" placeholder="What is evaporation?"></div><div class="field"><label for="back">Answer / back</label><textarea id="back" placeholder="Liquid changing into gas."></textarea></div><button class="btn" id="addCard">Add flashcard</button></div>
+  <div class="card"><h2>Your flashcards</h2><div class="flashcard" id="flashDisplay"><strong>Your cards will appear here</strong></div><div class="toolbar"><button class="btn secondary" id="prevCard">← Previous</button><button class="btn secondary" id="flipCard">Flip</button><button class="btn secondary" id="nextCard">Next →</button></div><div class="notice" id="cardPosition">0 cards</div></div>
+</div></section>
+
+<section class="page" id="notes"><div class="two-col">
+  <div class="card"><h2>📒 Create a study note</h2><div class="field"><label for="noteTitle">Title</label><input id="noteTitle" placeholder="e.g. The water cycle"></div><div class="field"><label for="noteBody">Your notes</label><textarea id="noteBody" placeholder="Write your important facts..."></textarea></div><button class="btn" id="saveNote">Save note</button></div>
+  <div class="card"><h2>Saved notes</h2><div class="list" id="notesList"></div></div>
+</div></section>
+
+<section class="page" id="timetable"><div class="card"><h2>📅 Your study timetable</h2><p class="sub">Add study sessions to plan your week.</p>
+  <div class="toolbar"><input id="studyDay" placeholder="Day (e.g. Monday)"><input id="studyTime" placeholder="Time (e.g. 4:00 PM)"><input id="studyTask" placeholder="Subject or task"><button class="btn" id="addSession">Add session</button></div><div class="list" id="sessionsList"></div>
+</div></section>
+<footer>Made by ChatGPT and O.T · StudyBuddy</footer>
+</main></div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const $ = id => document.getElementById(id);
+  const titles = {
+    home:["Welcome to StudyBuddy!","Your study space, all in one place."],
+    tutor:["AI Tutor","Ask questions and learn step by step."],
+    quizzes:["Quizzes","Test what you know and practise."],
+    flashcards:["Flashcards","Remember more with quick review cards."],
+    notes:["Study Notes","Keep your important ideas organised."],
+    timetable:["Study Timetable","Plan your study sessions for the week."]
+  };
+  function showPage(id) {
+    if (!titles[id]) return;
+    document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === id));
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.page === id));
+    $("pageTitle").textContent = titles[id][0]; $("pageSub").textContent = titles[id][1];
+  }
+  document.querySelectorAll("[data-page]").forEach(b => b.addEventListener("click", () => showPage(b.dataset.page)));
+  document.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => showPage(b.dataset.go)));
+  $("today").textContent = new Date().toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric",year:"numeric"});
+  const safeLoad = (key, fallback=[]) => { try { return JSON.parse(localStorage.getItem(key) || "null") || fallback; } catch(e) { return fallback; } };
+  const save = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch(e) {} };
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+  let quizzes = safeLoad("studybuddy_quizzes"), draft = [], attempts = Number(localStorage.getItem("studybuddy_attempts") || 0);
+  $("quizCount").textContent = attempts;
+  function drawDraft() {
+    $("draftList").innerHTML = draft.length ? draft.map((q,i)=>`<div class="item"><span><b>Question ${i+1}</b><small>${esc(q.q)}</small></span><button data-remove="${i}">Remove</button></div>`).join("") : '<div class="empty">No questions added yet.</div>';
+    $("draftList").querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{draft.splice(+b.dataset.remove,1);drawDraft();});
+  }
+  $("addQuestion").onclick = () => {
+    const q=$("question").value.trim(), raw=[0,1,2,3].map(i=>$("a"+i).value.trim()), correct=+$("correct").value;
+    const answers=raw.map((v,i)=>({v,i})).filter(x=>x.v);
+    if(!q){$("draftMessage").textContent="Write a question first.";return;}
+    if(answers.length<2){$("draftMessage").textContent="Add at least two answer choices.";return;}
+    if(!raw[correct]){$("draftMessage").textContent="Fill in the answer you marked as correct.";return;}
+    draft.push({q,answers:answers.map(x=>x.v),correct:answers.findIndex(x=>x.i===correct)});
+    $("question").value="";[0,1,2,3].forEach(i=>$("a"+i).value="");$("correct").value="0";
+    $("draftMessage").textContent="Question added!";drawDraft();
+  };
+  function drawQuizzes() {
+    $("quizList").innerHTML = quizzes.length ? quizzes.map((q,i)=>`<div class="item"><span><b>${esc(q.title)}</b><small>${esc(q.subject)} · ${q.questions.length} questions</small></span><span><button data-play="${i}">Play</button> <button data-delete="${i}">Delete</button></span></div>`).join("") : '<div class="empty">You have not made a quiz yet. Create one here!</div>';
+    $("quizList").querySelectorAll("[data-play]").forEach(b=>b.onclick=()=>startQuiz(+b.dataset.play));
+    $("quizList").querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>{if(confirm("Delete this quiz?")){quizzes.splice(+b.dataset.delete,1);save("studybuddy_quizzes",quizzes);drawQuizzes();$("quizPlayer").style.display="none";}});
+  }
+  $("saveQuiz").onclick=()=>{
+    const title=$("quizTitle").value.trim();
+    if(!title){$("saveMessage").textContent="Give your quiz a name first.";return;}
+    if(!draft.length){$("saveMessage").textContent="Add at least one question first.";return;}
+    quizzes.unshift({title,subject:$("quizSubject").value,questions:draft.map(q=>({q:q.q,answers:[...q.answers],correct:q.correct}))});
+    save("studybuddy_quizzes",quizzes);draft=[];$("quizTitle").value="";$("saveMessage").textContent="Quiz saved!";$("draftMessage").textContent="";drawDraft();drawQuizzes();
+  };
+  let active=null, qi=0, score=0, checked=false;
+  function startQuiz(i){active=quizzes[i];qi=0;score=0;$("quizPlayer").style.display="block";drawQuestion();}
+  function drawQuestion(){
+    checked=false;const q=active.questions[qi];$("playTitle").textContent=active.title;$("progress").textContent=`Question ${qi+1} of ${active.questions.length}`;$("playQuestion").textContent=q.q;
+    $("choices").innerHTML=q.answers.map((a,i)=>`<label class="item"><span><input type="radio" name="choice" value="${i}" style="width:auto"> ${String.fromCharCode(65+i)}. ${esc(a)}</span></label>`).join("");
+    $("feedback").textContent="";$("checkAnswer").style.display="inline-block";$("nextQuestion").style.display="none";
+  }
+  $("checkAnswer").onclick=()=>{
+    if(checked)return;const selected=document.querySelector('input[name="choice"]:checked');if(!selected){$("feedback").textContent="Choose an answer first.";return;}
+    checked=true;const q=active.questions[qi],correct=+selected.value===q.correct;if(correct)score++;
+    $("choices").querySelectorAll("input").forEach(x=>x.disabled=true);
+    $("feedback").textContent=correct?"Correct! 🎉":"Not quite. The correct answer is "+q.answers[q.correct]+".";
+    $("checkAnswer").style.display="none";$("nextQuestion").style.display="inline-block";
+    $("nextQuestion").textContent=qi===active.questions.length-1?"See my score":"Next question";
+    attempts++;localStorage.setItem("studybuddy_attempts",attempts);$("quizCount").textContent=attempts;
+  };
+  $("nextQuestion").onclick=()=>{
+    if(qi<active.questions.length-1){qi++;drawQuestion();}
+    else{$("progress").textContent="Quiz complete";$("playQuestion").textContent=`You got ${score} out of ${active.questions.length}!`;$("choices").innerHTML="";$("feedback").textContent="Great effort!";$("nextQuestion").style.display="none";}
+  };
+  $("closeQuiz").onclick=()=>$("quizPlayer").style.display="none";
+  drawDraft();drawQuizzes();
+
+  let cards=safeLoad("studybuddy_cards"),ci=0,flipped=false;
+  function drawCard(){
+    $("cardCount").textContent=cards.length;$("cardPosition").textContent=cards.length?`Card ${ci+1} of ${cards.length}`:"0 cards";
+    $("flashDisplay").innerHTML=cards.length?`<div><strong>${esc(flipped?cards[ci].back:cards[ci].front)}</strong><div class="notice">${flipped?"ANSWER":"QUESTION"} · Tap Flip to turn over</div></div>`:"<strong>Your cards will appear here</strong>";
+  }
+  $("addCard").onclick=()=>{const front=$("front").value.trim(),back=$("back").value.trim();if(!front||!back){alert("Fill in both sides first.");return;}cards.push({front,back});ci=cards.length-1;flipped=false;save("studybuddy_cards",cards);$("front").value="";$("back").value="";drawCard();};
+  $("flipCard").onclick=()=>{if(cards.length){flipped=!flipped;drawCard();}};$("flashDisplay").onclick=()=>$("flipCard").click();
+  $("prevCard").onclick=()=>{if(cards.length){ci=(ci+cards.length-1)%cards.length;flipped=false;drawCard();}};
+  $("nextCard").onclick=()=>{if(cards.length){ci=(ci+1)%cards.length;flipped=false;drawCard();}};drawCard();
+
+  let notes=safeLoad("studybuddy_notes");
+  function drawNotes(){$("notesList").innerHTML=notes.length?notes.map((n,i)=>`<div class="item"><span><b>${esc(n.title)}</b><small>${esc(n.body.slice(0,90))}</small></span><button data-note="${i}">Delete</button></div>`).join(""):'<div class="empty">No notes saved yet.</div>';$("noteCount").textContent=notes.length;$("notesList").querySelectorAll("[data-note]").forEach(b=>b.onclick=()=>{notes.splice(+b.dataset.note,1);save("studybuddy_notes",notes);drawNotes();});}
+  $("saveNote").onclick=()=>{const title=$("noteTitle").value.trim(),body=$("noteBody").value.trim();if(!title||!body){alert("Add a title and some notes.");return;}notes.unshift({title,body});save("studybuddy_notes",notes);$("noteTitle").value="";$("noteBody").value="";drawNotes();};drawNotes();
+
+  let sessions=safeLoad("studybuddy_sessions");
+  function drawSessions(){$("sessionsList").innerHTML=sessions.length?sessions.map((s,i)=>`<div class="item"><span><b>${esc(s.day)} · ${esc(s.time)}</b><small>${esc(s.task)}</small></span><button data-session="${i}">Remove</button></div>`).join(""):'<div class="empty">No sessions yet. Add your first study session.</div>';$("sessionsList").querySelectorAll("[data-session]").forEach(b=>b.onclick=()=>{sessions.splice(+b.dataset.session,1);save("studybuddy_sessions",sessions);drawSessions();});}
+  $("addSession").onclick=()=>{const day=$("studyDay").value.trim(),time=$("studyTime").value.trim(),task=$("studyTask").value.trim();if(!day||!time||!task){alert("Fill in the day, time, and subject.");return;}sessions.push({day,time,task});save("studybuddy_sessions",sessions);$("studyDay").value="";$("studyTime").value="";$("studyTask").value="";drawSessions();};drawSessions();
+
+  function tutorReply(q){const s=q.toLowerCase();if(s.includes("evaporation"))return "Evaporation is when a liquid changes into a gas. A puddle drying is an example.";if(s.includes("condensation"))return "Condensation is when a gas cools and changes into a liquid, like droplets on a cold glass.";if(s.includes("gravity"))return "Gravity is a force that pulls objects towards each other. Earth's gravity keeps us on the ground.";if(s.includes("photosynthesis"))return "Photosynthesis is how plants use sunlight, water, and carbon dioxide to make food.";return "This starter tutor is not connected to live AI yet. Try asking about evaporation, condensation, gravity, or photosynthesis.";}
+  function askTutor(){const q=$("tutorInput").value.trim();if(!q)return;const user=document.createElement("div");user.className="bubble user";user.textContent=q;$("chatLog").appendChild(user);const answer=document.createElement("div");answer.className="bubble";answer.textContent=tutorReply(q);$("chatLog").appendChild(answer);$("chatLog").scrollTop=$("chatLog").scrollHeight;$("tutorInput").value="";}
+  $("askBtn").onclick=askTutor;$("tutorInput").addEventListener("keydown",e=>{if(e.key==="Enter")askTutor();});
+});
+</script>
+</body>
+</html>
